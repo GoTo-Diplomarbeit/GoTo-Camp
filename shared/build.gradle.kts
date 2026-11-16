@@ -18,6 +18,10 @@ kotlin {
     }
     sourceSets {
         commonMain.dependencies {
+            // Navigator
+            api(libs.voyager.navigator)
+            api(libs.voyager.screenmodel)
+
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)
             implementation(libs.compose.material3)
