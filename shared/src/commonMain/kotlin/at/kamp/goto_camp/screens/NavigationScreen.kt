@@ -8,30 +8,18 @@ import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 
-class NavigationScreen: Screen {
+class NavigationScreen : Screen {
     @Composable
     override fun Content() {
         Column {
-            Map.Render()
 
             val navigator = LocalNavigator.currentOrThrow
 
-            Button(onClick = {navigator.pop()}) {
+            Button(onClick = { navigator.pop() }) {
                 Text(text = "Goto Map")
             }
         }
 
 
-    }
-}
-
-object Map {
-    init {
-
-    }
-
-    @Composable
-    fun Render() {
-        Text("Map")
     }
 }
