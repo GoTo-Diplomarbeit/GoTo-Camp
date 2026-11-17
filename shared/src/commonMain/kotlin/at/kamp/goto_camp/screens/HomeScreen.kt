@@ -2,12 +2,14 @@ package at.kamp.goto_camp.screens
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -29,9 +31,13 @@ class HomeScreen : Screen {
         val navigator = LocalNavigator.currentOrThrow
 
         Scaffold { innerPadding ->
-            Column(Modifier.padding(innerPadding).clickable(onClick = {
-                navigator.push(ConnectionScreen())
-            })) {
+            Column(
+                Modifier.padding(innerPadding).clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                    onClick = { navigator.push(ConnectionScreen()) }
+                )
+            ) {
 
                 val language = LocalLanguage.current
 
