@@ -5,6 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GoTo-Camp</title>
     <link type="text/css" rel="stylesheet" href="styles.css">
+    <script>
+        // In-app language switching: Compose resources pick strings from navigator.languages,
+        // so we let the app override it (see shared/.../i18n/Language.web.kt).
+        (function () {
+            var original = Object.getOwnPropertyDescriptor(Navigator.prototype, "languages");
+            var systemLanguages = function () { return original.get.call(navigator) || []; };
+            Object.defineProperty(Navigator.prototype, "languages", Object.assign({}, original, {
+                get: function () {
+                    return window.__customLocale ? [window.__customLocale] : systemLanguages();
+                }
+            }));
+            window.gotoSetLocale = function (code) {
+                window.__customLocale = code;
+                document.documentElement.lang = code;
+            };
+            window.gotoSystemLanguage = function () {
+                return systemLanguages()[0] || navigator.language || null;
+            };
+        })();
+    </script>
 </head>
 <body style="text-align: center; align-content: center">
 <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 50 50" role="presentation">
