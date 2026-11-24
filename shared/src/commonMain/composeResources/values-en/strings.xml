@@ -19,4 +19,5 @@
     <string name="connection_status">Connection </string>
     <string name="connection_status_OK">OK</string>
     <string name="connection_status_weak">Weak. Please get closer to the robot.</string>
+    <string name="floors">Floor</string>
 </resources>

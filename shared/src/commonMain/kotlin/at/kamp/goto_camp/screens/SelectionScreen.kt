@@ -26,6 +26,7 @@ import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import goto_camp.shared.generated.resources.Res
+import goto_camp.shared.generated.resources.floors
 import goto_camp.shared.generated.resources.select
 import goto_camp.shared.generated.resources.select_destination
 import org.jetbrains.compose.resources.stringResource
@@ -43,8 +44,12 @@ class SelectionScreen: Screen {
                 Text(stringResource(Res.string.select_destination), fontSize = 30.sp)
             }
             Spacer(Modifier.weight(1f))
+            // TODO replace with actual map
             Box(Modifier.size(500.dp).background(MaterialTheme.colorScheme.primary)) {}
-            Spacer(Modifier.weight(1f))
+            Spacer(Modifier.weight(0.5f))
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
+                Text(stringResource(Res.string.floors), fontSize = 15.sp)
+            }
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
                 for (i in 1..selectionScreenModels.amountFloors) {
                     Button(onClick = {}){

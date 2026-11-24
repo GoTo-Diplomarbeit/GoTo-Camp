@@ -20,4 +20,5 @@
     <string name="connection_status">Verbindung </string>
     <string name="connection_status_OK">OK</string>
     <string name="connection_status_weak">schwach. Bitte nähern Sie sich den Roboter.</string>
+    <string name="floors">Stockwerk</string>
 </resources>
