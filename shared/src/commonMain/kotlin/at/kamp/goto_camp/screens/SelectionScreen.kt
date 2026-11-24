@@ -20,7 +20,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.ui.input.key.Key.Companion.R
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import cafe.adriel.voyager.core.model.ScreenModel
@@ -36,6 +38,7 @@ import org.jetbrains.compose.resources.stringResource
 
 class SelectionScreenModel: ScreenModel {
     var amountFloors by mutableStateOf(4)
+    var selectedFloor by mutableStateOf(1)
 }
 class SelectionScreen: Screen {
     @Composable
@@ -54,14 +57,19 @@ class SelectionScreen: Screen {
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
                 Text(stringResource(Res.string.floors), fontSize = 15.sp)
             }
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
+            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
                 for (i in 1..selectionScreenModels.amountFloors) {
-                    Button(onClick = {}){
+                    SegmentedButton(
+                        selected = selectionScreenModels.selectedFloor == i,
+                        onClick = { selectionScreenModels.selectedFloor = i },
+                        shape = SegmentedButtonDefaults.itemShape(
+                            index = i - 1,
+                            count = selectionScreenModels.amountFloors
+                        ),
+                    ) {
                         Text(i.toString())
                     }
-
                 }
-
             }
 
 

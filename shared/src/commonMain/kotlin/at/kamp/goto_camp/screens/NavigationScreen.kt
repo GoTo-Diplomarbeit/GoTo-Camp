@@ -1,7 +1,9 @@
 package at.kamp.goto_camp.screens
 
 import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -64,6 +66,7 @@ class NavigationScreenModel: ScreenModel {
 @OptIn(ExperimentalVoyagerApi::class)
 class NavigationScreen : Screen, ScreenTransition {
     override fun enter(lastEvent: StackEvent): EnterTransition = fadeIn()
+    override fun exit(lastEvent: StackEvent): ExitTransition = fadeOut()
     @Composable
     override fun Content() {
         val navigator = LocalNavigator.currentOrThrow
