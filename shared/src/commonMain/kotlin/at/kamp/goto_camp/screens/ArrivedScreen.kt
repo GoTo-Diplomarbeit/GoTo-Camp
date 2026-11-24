@@ -17,6 +17,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -36,8 +38,9 @@ class ArrivedScreen: Screen {
     @Composable
     override fun Content() {
         val navigator = LocalNavigator.currentOrThrow
+        Scaffold(containerColor = backgroundColor) {
         Column(
-            Modifier.background(backgroundColor).fillMaxSize()
+            Modifier.fillMaxSize().padding(ScreenPadding)
         ) {
 
             Spacer(Modifier.weight(2f))
@@ -61,6 +64,7 @@ class ArrivedScreen: Screen {
 
             Spacer(Modifier.weight(1f))
 
+        }
         }
     }
 

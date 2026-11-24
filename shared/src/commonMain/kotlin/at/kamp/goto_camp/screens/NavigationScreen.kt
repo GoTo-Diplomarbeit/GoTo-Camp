@@ -1,5 +1,7 @@
 package at.kamp.goto_camp.screens
 
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -21,15 +23,20 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import at.kamp.goto_camp.screens.misc.LostConnectionScreen
+import cafe.adriel.voyager.core.annotation.ExperimentalVoyagerApi
 import cafe.adriel.voyager.core.model.ScreenModel
 import cafe.adriel.voyager.core.model.rememberScreenModel
 import cafe.adriel.voyager.core.screen.Screen
+import cafe.adriel.voyager.core.stack.StackEvent
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
+import cafe.adriel.voyager.transitions.ScreenTransition
 import goto_camp.shared.generated.resources.Res
 import goto_camp.shared.generated.resources.abort
 import goto_camp.shared.generated.resources.abort_message
@@ -54,7 +61,9 @@ class NavigationScreenModel: ScreenModel {
     var isWeakConnection by mutableStateOf(false)
 
 }
-class NavigationScreen : Screen {
+@OptIn(ExperimentalVoyagerApi::class)
+class NavigationScreen : Screen, ScreenTransition {
+    override fun enter(lastEvent: StackEvent): EnterTransition = fadeIn()
     @Composable
     override fun Content() {
         val navigator = LocalNavigator.currentOrThrow
@@ -72,13 +81,15 @@ class NavigationScreen : Screen {
             delay(1.seconds)
         }
 
+        // TODO: gradually change color based on the signal strength
         val backgroundColor = if (!navigationScreenModel.isWeakConnection) {
             Color(219, 247, 255)
         } else {
             Color(255, 246, 199)
         }
 
-        Column(modifier = Modifier.background(backgroundColor).fillMaxSize()) {
+        Scaffold(containerColor = backgroundColor) {
+        Column(modifier = Modifier.fillMaxSize().padding(ScreenPadding)) {
 
 
             Text(stringResource(Res.string.navigation), fontSize = 50.sp)
@@ -124,6 +135,7 @@ class NavigationScreen : Screen {
             }) {
                 Text("DEBUG WEAK CONNECTION")
             }
+        }
         }
 
         if (showAbortDialog) {

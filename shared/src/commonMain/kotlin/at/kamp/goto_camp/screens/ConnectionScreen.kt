@@ -20,6 +20,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import cafe.adriel.voyager.core.model.ScreenModel
@@ -52,8 +54,9 @@ class ConnectionScreen : Screen {
             delay(1.seconds)
         }
 
+        Scaffold {
         Column(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxSize().padding(ScreenPadding),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
@@ -67,6 +70,7 @@ class ConnectionScreen : Screen {
             Spacer(Modifier.height(20.dp))
             Text(stringResource(Res.string.connection_loading), fontSize = 15.sp)
 
+        }
         }
 
 

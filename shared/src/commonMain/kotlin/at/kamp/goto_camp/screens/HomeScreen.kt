@@ -30,13 +30,13 @@ class HomeScreen : Screen {
     override fun Content() {
         val navigator = LocalNavigator.currentOrThrow
 
-        Scaffold { innerPadding ->
+        Scaffold {
             Column(
-                Modifier.padding(innerPadding).clickable(
+                Modifier.clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,
                     onClick = { navigator.push(ConnectionScreen()) }
-                )
+                ).padding(ScreenPadding)
             ) {
 
                 val language = LocalLanguage.current

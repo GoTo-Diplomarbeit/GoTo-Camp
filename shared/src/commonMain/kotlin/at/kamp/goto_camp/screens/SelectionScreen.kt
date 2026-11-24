@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
@@ -17,6 +18,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
 import androidx.compose.ui.input.key.Key.Companion.R
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -39,7 +42,8 @@ class SelectionScreen: Screen {
     override fun Content() {
         val navigate = LocalNavigator.currentOrThrow
         val selectionScreenModels = rememberScreenModel { SelectionScreenModel() }
-        Column {
+        Scaffold {
+        Column(Modifier.fillMaxSize().padding(ScreenPadding)) {
             Row(modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(Res.string.select_destination), fontSize = 30.sp)
             }
@@ -63,7 +67,7 @@ class SelectionScreen: Screen {
 
             Spacer(Modifier.weight(1f))
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
-                Text("asdfasdf")
+                Text("A204\n5AHEL")
                 Spacer(Modifier.weight(1f))
                 Button(
                     onClick = {
@@ -78,6 +82,7 @@ class SelectionScreen: Screen {
             Spacer(Modifier.weight(1f))
 
 
+        }
         }
     }
 }
