@@ -32,14 +32,21 @@ import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import goto_camp.shared.generated.resources.Res
 import goto_camp.shared.generated.resources.floors
+import goto_camp.shared.generated.resources.go_to_room
 import goto_camp.shared.generated.resources.select
 import goto_camp.shared.generated.resources.select_destination
+import goto_camp.shared.generated.resources.selected_room
 import org.jetbrains.compose.resources.stringResource
 
 class SelectionScreenModel: ScreenModel {
-    var amountFloors by mutableStateOf(4)
+    var amountFloors by mutableStateOf(5)
     var selectedFloor by mutableStateOf(1)
+
+    // TODO replace with real room data
+    val rooms = listOf("A204", "A205", "B101", "B102", "C310")
+    var selectedRoom by mutableStateOf<String?>(null)
 }
+
 class SelectionScreen: Screen {
     @Composable
     override fun Content() {
@@ -50,9 +57,19 @@ class SelectionScreen: Screen {
             Row(modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(Res.string.select_destination), fontSize = 30.sp)
             }
+            Spacer(Modifier.weight(0.5f))
+            SearchableDropdown(
+                options = selectionScreenModels.rooms,
+                selected = selectionScreenModels.selectedRoom,
+                onSelect = { selectionScreenModels.selectedRoom = it },
+                label = stringResource(Res.string.select_destination),
+                modifier = Modifier.fillMaxWidth(),
+            )
             Spacer(Modifier.weight(1f))
             // TODO replace with actual map
-            Box(Modifier.size(500.dp).background(MaterialTheme.colorScheme.primary)) {}
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
+                Box(Modifier.size(250.dp).background(MaterialTheme.colorScheme.primary)) {}
+            }
             Spacer(Modifier.weight(0.5f))
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
                 Text(stringResource(Res.string.floors), fontSize = 15.sp)
@@ -75,15 +92,19 @@ class SelectionScreen: Screen {
 
             Spacer(Modifier.weight(1f))
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
-                Text("A204\n5AHEL")
-                Spacer(Modifier.weight(1f))
+                val selectedRoom = selectionScreenModels.selectedRoom
                 Button(
                     onClick = {
                         navigate.push(NavigationScreen())
                     },
-                    enabled = true
+                    enabled = selectedRoom != null,
+                    modifier = Modifier.size(500.dp, 60.dp),
                 ) {
-                    Text(stringResource(Res.string.select))
+                    Text(
+                        if (selectedRoom != null) stringResource(Res.string.go_to_room, selectedRoom)
+                        else stringResource(Res.string.select),
+                        fontSize = 30.sp,
+                    )
                 }
 
             }

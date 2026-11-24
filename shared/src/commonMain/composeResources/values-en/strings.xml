@@ -6,7 +6,8 @@
     <string name="tap_to_start">Tap anywhere to start</string>
     <string name="connection_loading">Connecting to Robot...</string>
     <string name="select_destination">Select a destination</string>
-    <string name="select">Select and start navigation</string>
+    <string name="select">Go To</string>
+    <string name="go_to_room">Go To %1$s</string>
     <string name="navigation">Navigating...</string>
     <string name="abort">Abort</string>
     <string name="abort_title">Abort navigation?</string>
@@ -20,4 +21,5 @@
     <string name="connection_status_OK">OK</string>
     <string name="connection_status_weak">Weak. Please get closer to the robot.</string>
     <string name="floors">Floor</string>
+    <string name="selected_room">Selected Room:</string>
 </resources>

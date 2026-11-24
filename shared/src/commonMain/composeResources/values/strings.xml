@@ -7,7 +7,8 @@
     <string name="tap_to_start">Tippe irgendwo, um zu starten</string>
     <string name="connection_loading">Verbindung mit Roboter wird aufgebaut...</string>
     <string name="select_destination">Wähle ein Ziel aus</string>
-    <string name="select">Auswählen und Navigation starten</string>
+    <string name="select">Go To</string>
+    <string name="go_to_room">Go To %1$s</string>
     <string name="navigation">Navigiere...</string>
     <string name="abort">Abbruch</string>
     <string name="abort_title">Navigation abbrechen?</string>
@@ -21,4 +22,5 @@
     <string name="connection_status_OK">OK</string>
     <string name="connection_status_weak">schwach. Bitte nähern Sie sich den Roboter.</string>
     <string name="floors">Stockwerk</string>
+    <string name="selected_room">Ausgewählter Raum:</string>
 </resources>
