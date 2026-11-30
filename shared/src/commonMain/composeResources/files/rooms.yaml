@@ -1,0 +1,53 @@
+# Rooms of this map, in metres on the map. Made with scripts/build_run_define_rooms.sh;
+# editing by hand is fine (e.g. to delete a room). yaw = heading at the goal in radians.
+rooms:
+- name: classroom
+  area:
+  - [-11.816, 2.084]
+  - [-4.419, 2.001]
+  - [-4.169, 8.941]
+  - [-11.691, 9.066]
+  goal: {x: -8.2, y: 2.5, yaw: 1.422}
+- name: cafeteria
+  area:
+  - [4.309, -1.739]
+  - [4.101, -8.555]
+  - [12.87, -8.763]
+  - [12.87, -1.822]
+  goal: {x: 8.839, y: -3.277, yaw: 1.531}
+- name: library
+  area:
+  - [4.475, 8.775]
+  - [4.309, 2.001]
+  - [13.742, 1.71]
+  - [13.826, 8.817]
+  goal: {x: 8.963, y: 2.167, yaw: 1.512}
+- name: toilet
+  area:
+  - [-11.899, -1.448]
+  - [-8.325, -1.615]
+  - [-8.408, -8.389]
+  - [-11.816, -8.306]
+  goal: {x: -10.071, y: -1.739, yaw: -1.518}
+- name: storage
+  area:
+  - [-7.826, -1.615]
+  - [-4.294, -1.656]
+  - [-4.46, -8.596]
+  - [-7.826, -8.472]
+  goal: {x: -6.455, y: -1.906, yaw: -1.768}
+- name: entrance
+  area:
+  - [-3.587, -1.615]
+  - [3.602, -1.864]
+  - [3.519, -8.638]
+  - [-3.795, -8.347]
+  - [-3.504, -10.093]
+  goal: {x: -0.18, y: -1.864, yaw: -1.571}
+- name: coffee room
+  area:
+  - [-3.546, 8.817]
+  - [-3.671, 2.209]
+  - [3.519, 1.918]
+  - [3.768, 8.65]
+  goal: {x: 0.402, y: 2.417, yaw: 1.571}
