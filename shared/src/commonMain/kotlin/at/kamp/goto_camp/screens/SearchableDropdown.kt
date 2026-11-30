@@ -26,9 +26,10 @@ fun SearchableDropdown(
     modifier: Modifier = Modifier,
 ) {
     var expanded by remember { mutableStateOf(false) }
-    var query by remember(selected, options) { mutableStateOf(selected.orEmpty()) }
-    val filtered = remember(query, options) {
-        if (query.isBlank()) options else options.filter { it.contains(query, ignoreCase = true) }
+    var query by remember(selected) { mutableStateOf(selected.orEmpty()) }
+    val filtered = remember(query, options, selected) {
+        // Show everything again once an option is picked, so another one can be chosen directly
+        if (query.isBlank() || query == selected) options else options.filter { it.contains(query, ignoreCase = true) }
     }
 
     ExposedDropdownMenuBox(

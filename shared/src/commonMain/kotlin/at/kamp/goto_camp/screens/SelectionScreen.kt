@@ -37,28 +37,33 @@ import goto_camp.shared.generated.resources.select
 import goto_camp.shared.generated.resources.select_destination
 import goto_camp.shared.generated.resources.selected_room
 import org.jetbrains.compose.resources.stringResource
+import at.kamp.goto_camp.core.rooms.Room
+import at.kamp.goto_camp.core.rooms.loadRooms
+import cafe.adriel.voyager.core.model.screenModelScope
+import kotlinx.coroutines.launch
+import kotlin.collections.emptyList
+
 
 class SelectionScreenModel: ScreenModel {
     var amountFloors by mutableStateOf(5)
     var selectedFloor by mutableStateOf(1)
+
+    // TODO select correct floor. file name = database of rooms in that floor
+    var rooms by mutableStateOf<List<Room>>(emptyList())
+        private set
+    var selectedRoom by mutableStateOf<String?>(null)
         private set
 
-    // TODO replace with real room data
-    private val roomsByFloor = mapOf(
-        1 to listOf("A101", "A102"),
-        2 to listOf("A204", "A205"),
-        3 to listOf("A310"),
-    )
+    init {
+        screenModelScope.launch {
+            rooms = loadRooms()
+        }
+    }
 
-    /** Rooms on the currently selected floor. */
-    val rooms: List<String>
-        get() = roomsByFloor[selectedFloor].orEmpty()
-    var selectedRoom by mutableStateOf<String?>(null)
 
-    /** Switches to [floor] and clears the selected room if it isn't on that floor. */
-    fun selectFloor(floor: Int) {
-        selectedFloor = floor
-        if (selectedRoom !in rooms) selectedRoom = null
+    /** Selects [room] and switches to the floor it is on. */
+    fun selectRoom(room: String) {
+        selectedRoom = room
     }
 }
 
@@ -74,9 +79,9 @@ class SelectionScreen: Screen {
             }
             Spacer(Modifier.weight(0.5f))
             SearchableDropdown(
-                options = selectionScreenModels.rooms,
+                options = selectionScreenModels.rooms.map { it.name },
                 selected = selectionScreenModels.selectedRoom,
-                onSelect = { selectionScreenModels.selectedRoom = it },
+                onSelect = { selectionScreenModels.selectRoom(it) },
                 label = stringResource(Res.string.select_destination),
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -93,7 +98,7 @@ class SelectionScreen: Screen {
                 for (i in 1..selectionScreenModels.amountFloors) {
                     SegmentedButton(
                         selected = selectionScreenModels.selectedFloor == i,
-                        onClick = { selectionScreenModels.selectFloor(i) },
+                        onClick = { selectionScreenModels.selectedFloor = i },
                         shape = SegmentedButtonDefaults.itemShape(
                             index = i - 1,
                             count = selectionScreenModels.amountFloors
