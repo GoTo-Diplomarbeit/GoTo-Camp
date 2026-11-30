@@ -41,10 +41,25 @@ import org.jetbrains.compose.resources.stringResource
 class SelectionScreenModel: ScreenModel {
     var amountFloors by mutableStateOf(5)
     var selectedFloor by mutableStateOf(1)
+        private set
 
     // TODO replace with real room data
-    val rooms = listOf("A204", "A205", "B101", "B102", "C310")
+    private val roomsByFloor = mapOf(
+        1 to listOf("B101", "B102"),
+        2 to listOf("A204", "A205"),
+        3 to listOf("C310"),
+    )
+
+    /** Rooms on the currently selected floor. */
+    val rooms: List<String>
+        get() = roomsByFloor[selectedFloor].orEmpty()
     var selectedRoom by mutableStateOf<String?>(null)
+
+    /** Switches to [floor] and clears the selected room if it isn't on that floor. */
+    fun selectFloor(floor: Int) {
+        selectedFloor = floor
+        if (selectedRoom !in rooms) selectedRoom = null
+    }
 }
 
 class SelectionScreen: Screen {
@@ -78,7 +93,7 @@ class SelectionScreen: Screen {
                 for (i in 1..selectionScreenModels.amountFloors) {
                     SegmentedButton(
                         selected = selectionScreenModels.selectedFloor == i,
-                        onClick = { selectionScreenModels.selectedFloor = i },
+                        onClick = { selectionScreenModels.selectFloor(i) },
                         shape = SegmentedButtonDefaults.itemShape(
                             index = i - 1,
                             count = selectionScreenModels.amountFloors
