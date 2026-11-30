@@ -45,9 +45,9 @@ class SelectionScreenModel: ScreenModel {
 
     // TODO replace with real room data
     private val roomsByFloor = mapOf(
-        1 to listOf("B101", "B102"),
+        1 to listOf("A101", "A102"),
         2 to listOf("A204", "A205"),
-        3 to listOf("C310"),
+        3 to listOf("A310"),
     )
 
     /** Rooms on the currently selected floor. */

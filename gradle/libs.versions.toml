@@ -8,6 +8,7 @@ material3 = "1.12.0-alpha03"
 materialIcons = "1.7.3"
 voyager = "2.2.21-1.10.3"
 ktor = "3.6.1"
+kotaml = "0.113.0"
 
 [libraries]
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
@@ -29,8 +30,10 @@ voyager-transitions = { module = "cafe.adriel.voyager:voyager-transitions", vers
 ktor-client-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }
 ktor-client-websockets = { module = "io.ktor:ktor-client-websockets", version.ref = "ktor" }
 ktor-client-js = { module = "io.ktor:ktor-client-js", version.ref = "ktor" }
+kotaml = { module = "io.heapy.kotaml:kotaml", version.ref = "kotaml" }
 
 [plugins]
 composeMultiplatform = { id = "org.jetbrains.compose", version.ref = "composeMultiplatform" }
 composeCompiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+kotlinSerialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
