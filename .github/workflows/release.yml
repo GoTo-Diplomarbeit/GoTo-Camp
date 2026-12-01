@@ -24,7 +24,7 @@ jobs:
 
       - name: Zip website
         run: |
-          cd composeApp/build/dist/wasmJs/productionExecutable
+          cd webApp/build/dist/wasmJs/productionExecutable
           zip -r $GITHUB_WORKSPACE/site.zip .
 
       - name: Create release
