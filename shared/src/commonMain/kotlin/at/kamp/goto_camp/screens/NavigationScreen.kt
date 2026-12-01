@@ -2,6 +2,7 @@ package at.kamp.goto_camp.screens
 
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Image
@@ -16,6 +17,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -28,6 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import at.kamp.goto_camp.screens.misc.LostConnectionScreen
@@ -53,16 +56,25 @@ import goto_camp.shared.generated.resources.navigation
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import kotlin.math.roundToInt
 import kotlin.time.Duration.Companion.seconds
 
 
 
+/** Below this signal strength, the connection counts as weak. */
+private const val WEAK_SIGNAL = 0.4f
+private val StrongSignalColor = Color(219, 247, 255)
+private val WeakSignalColor = Color(255, 246, 199)
+
 class NavigationScreenModel: ScreenModel {
     var hasArrived by mutableStateOf(false)
     var isStillConnected by mutableStateOf(true)
-    var isWeakConnection by mutableStateOf(false)
-
+    /** From 0 (no signal) to 1 (full signal). */
+    // TODO set this from the real signal strength
+    var signalStrength by mutableStateOf(1f)
+    val isWeakConnection get() = signalStrength < WEAK_SIGNAL
 }
+
 @OptIn(ExperimentalVoyagerApi::class)
 class NavigationScreen : Screen, ScreenTransition {
     override fun enter(lastEvent: StackEvent): EnterTransition = fadeIn()
@@ -84,12 +96,10 @@ class NavigationScreen : Screen, ScreenTransition {
             delay(1.seconds)
         }
 
-        // TODO: gradually change color based on the signal strength
-        val backgroundColor = if (!navigationScreenModel.isWeakConnection) {
-            Color(219, 247, 255)
-        } else {
-            Color(255, 246, 199)
-        }
+        // Animated, so that the color doesn't jump when the signal suddenly changes
+        val backgroundColor by animateColorAsState(
+            lerp(WeakSignalColor, StrongSignalColor, navigationScreenModel.signalStrength)
+        )
 
         Scaffold(containerColor = backgroundColor) {
         Column(modifier = Modifier.fillMaxSize().padding(ScreenPadding)) {
@@ -107,6 +117,7 @@ class NavigationScreen : Screen, ScreenTransition {
             Text(stringResource(Res.string.connection_status) + connectionStatus)
             Spacer(Modifier.weight(1f))
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
+                // TODO: either show a gif of the robot dog walking OR show the camera feed OR arrow that shows where the robot is
                 Image(
                     painter = painterResource(Res.drawable.logo),
                     contentDescription = "GoTo logo",
@@ -133,11 +144,11 @@ class NavigationScreen : Screen, ScreenTransition {
             }) {
                 Text("DEBUG LOST CONNECTION")
             }
-            Button(onClick = {
-                navigationScreenModel.isWeakConnection = !navigationScreenModel.isWeakConnection
-            }) {
-                Text("DEBUG WEAK CONNECTION")
-            }
+            Text("DEBUG SIGNAL STRENGTH: ${(navigationScreenModel.signalStrength * 100).roundToInt()} %")
+            Slider(
+                value = navigationScreenModel.signalStrength,
+                onValueChange = { navigationScreenModel.signalStrength = it },
+            )
         }
         }
 

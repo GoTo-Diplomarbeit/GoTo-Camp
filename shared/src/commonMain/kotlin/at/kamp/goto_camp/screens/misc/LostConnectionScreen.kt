@@ -29,6 +29,7 @@ import cafe.adriel.voyager.navigator.currentOrThrow
 import goto_camp.shared.generated.resources.Res
 import goto_camp.shared.generated.resources.arrived
 import goto_camp.shared.generated.resources.lost_connection
+import goto_camp.shared.generated.resources.lost_connection_info
 import goto_camp.shared.generated.resources.return_home
 import org.jetbrains.compose.resources.stringResource
 
@@ -49,6 +50,11 @@ class LostConnectionScreen: Screen {
             }
             Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
                 Text(stringResource(Res.string.lost_connection), fontSize = 30.sp, color = Color.White)
+
+            }
+
+            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
+                Text(stringResource(Res.string.lost_connection_info), color = Color.White)
             }
 
 

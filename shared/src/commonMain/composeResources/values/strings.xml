@@ -18,6 +18,7 @@
     <string name="arrived">Angekommen</string>
     <string name="return_home">Zurückkehren</string>
     <string name="lost_connection">Verbindung unterbrochen</string>
+    <string name="lost_connection_info">Der Roboter wird zum Start zurückkehren</string>
     <string name="connection_status">Verbindung </string>
     <string name="connection_status_OK">OK</string>
     <string name="connection_status_weak">schwach. Bitte nähern Sie sich den Roboter.</string>

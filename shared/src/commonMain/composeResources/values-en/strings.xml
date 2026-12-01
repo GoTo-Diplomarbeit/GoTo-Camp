@@ -17,6 +17,7 @@
     <string name="arrived">Arrived</string>
     <string name="return_home">Return</string>
     <string name="lost_connection">Lost connection</string>
+    <string name="lost_connection_info">The robot will now return to the start</string>
     <string name="connection_status">Connection </string>
     <string name="connection_status_OK">OK</string>
     <string name="connection_status_weak">Weak. Please get closer to the robot.</string>
